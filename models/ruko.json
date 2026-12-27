@@ -1,0 +1,14 @@
+{
+  "balanced": {
+    "start": 3,
+    "stop": 3,
+    "min_wait": 300,
+    "max_wait": 1500
+  },
+  "careful": {
+    "start": 4,
+    "stop": 3,
+    "min_wait": 200,
+    "max_wait": 1500
+  }
+}

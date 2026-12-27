@@ -1,0 +1,46 @@
+[project]
+name = "ruko"
+version = "0.1.0"
+description = "Turn-taking for voice agents on real Indian phone calls"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "numpy>=1.26",
+    "onnxruntime>=1.18",
+    "pyarrow>=15",
+    "soundfile>=0.12",
+]
+
+[project.optional-dependencies]
+train = ["onnx>=1.16", "onnxscript>=0.1", "torch>=2.3"]
+demo = ["fastapi>=0.110", "uvicorn[standard]>=0.29"]
+dev = ["httpx>=0.27", "pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+ruko = "ruko.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ruko"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["data", "models"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
